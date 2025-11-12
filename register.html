@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <script>
+   if (localStorage.getItem('userEmail')) {
+    window.location.href = 'dashboard.html';
+  }
+  </script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   PhilAkou | Register
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+  <style>
+   .purple-theme {
+    background: linear-gradient(135deg, #0d1b42, #6a0dad, #9400d3);
+    color: white;
+  }
+  .blue-theme {
+    background: linear-gradient(135deg, #00cfff, #6a5af9, #b94cff);
+    color: white;
+  }
+  /* Styles for overall page layout */
+  body.login-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+  }
+  main.register-main-content {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* Styles for register-container (moved from body) */
+    .register-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 40px;
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+    }
+
+    .register-form button {
+      background: linear-gradient(135deg, var(--light-purple), var(--purple));
+      color: white;
+      border: none;
+      padding: 16px 30px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(156, 39, 176, 0.4);
+    }
+
+    .register-form button:hover {
+      background: linear-gradient(135deg, var(--purple), var(--dark-blue));
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(156, 39, 176, 0.6);
+    }
+
+  /* Fancy Gender Select Styling */
+  #gender {
+    background: rgba(255, 255, 255, 0.12); /* Slightly more opaque for a premium feel */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* More visible border */
+    border-radius: 12px; /* Softer, modern radius */
+    padding: 15px; /* Comfortable padding */
+    color: white; /* Text color */
+    font-size: 1em;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    appearance: none; /* Remove default system appearance */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M5%207.5L10%2012.5L15%207.5%22%20stroke%3D%22white%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E');
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 20px;
+    cursor: pointer;
+  }
+
+  #gender:focus {
+    outline: none;
+    border-color: var(--highlight-purple, #bb86fc); /* Theme-consistent focus */
+    background: rgba(255, 255, 255, 0.15); /* Slightly lighter on focus */
+    box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.35); /* Prominent glow */
+  }
+
+  #gender option {
+    background-color: var(--dark-blue, #0d1b42); /* Dark background for options consistent with theme */
+    color: white;
+  }
+  
+  /* Social Icons from footer (moved from body) */
+  .social-icons.centered {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 10px;
+  }
+  .social-icons.centered a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: background 0.3s;
+  }
+  .social-icons.centered a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+    @media (max-width: 768px) {
+      .register-container {
+        padding: 30px 20px;
+      /* margin: 20px 5%; Removed as parent handles centering */
+    }
+     main.register-main-content {
+      padding: 10px; /* Reduce padding on smaller screens for the main area */
+      }
+    }
+  </style>
+ </head>
+ <body class="login-page purple-theme">
+  <nav class="navbar">
+   <a href="index.html">
+    <i class="fas fa-home">
+    </i>
+    Home
+   </a>
+   <a href="dashboard.html">
+    <i class="fas fa-chart-line">
+    </i>
+    Dashboard
+   </a>
+   <a href="mood.html">
+    <i class="fas fa-smile">
+    </i>
+    Mood
+   </a>
+   <a href="profile.html">
+    <i class="fas fa-user">
+    </i>
+    Profile
+   </a>
+   <a href="chat.html">
+    <i class="fas fa-comments">
+    </i>
+    Chat
+   </a>
+   <a href="login.html">
+    <i class="fas fa-sign-in-alt">
+    </i>
+    Login
+   </a>
+   <button id="toggle-theme">
+    Change Theme
+   </button>
+  </nav>
+  <main class="register-main-content">
+  <div class="register-container">
+   <h1>
+    Join
+    <span>
+     PhilAkou
+    </span>
+   </h1>
+   <p class="form-subtitle">
+    Create your account to start your emotional wellness journey
+   </p>
+   <form class="register-form" id="register-form">
+    <div class="form-group">
+     <label for="fullname">
+      Full Name
+     </label>
+     <input id="fullname" placeholder="Enter your full name" required="" type="text"/>
+     <span class="form-hint">
+      <i class="fas fa-info-circle">
+      </i>
+      How we should address you
+     </span>
+    </div>
+    <div class="form-group">
+     <label for="email">
+      Email Address
+     </label>
+     <input id="email" placeholder="Enter your email address" required="" type="email"/>
+     <span class="form-hint">
+      <i class="fas fa-info-circle">
+      </i>
+      We'll never share your email
+     </span>
+    </div>
+    <div class="form-group">
+     <label for="gender">
+      <i class="fas fa-venus-mars">
+      </i>
+      Gender
+     </label>
+     <select id="gender" required="">
+      <option disabled="" selected="" value="">
+       Select your gender
+      </option>
+      <option value="male">
+       Male
+      </option>
+      <option value="female">
+       Female
+      </option>
+      <option value="other">
+       Other
+      </option>
+      <option value="prefer-not-to-say">
+       Prefer not to say
+      </option>
+     </select>
+     <span class="form-hint">
+      <i class="fas fa-info-circle">
+      </i>
+      Used for personalized experience
+     </span>
+    </div>
+    <div class="form-group">
+     <label for="password">
+      Password
+     </label>
+     <input id="password" placeholder="Create a strong password" required="" type="password"/>
+     <span class="form-hint">
+      <i class="fas fa-info-circle">
+      </i>
+      At least 8 characters with letters and numbers
+     </span>
+    </div>
+    <div class="form-group">
+     <label for="confirm-password">
+      Confirm Password
+     </label>
+     <input id="confirm-password" placeholder="Confirm your password" required="" type="password"/>
+     <span class="form-hint">
+      <i class="fas fa-info-circle">
+      </i>
+      Make sure passwords match
+     </span>
+    </div>
+    <div class="form-checkbox">
+     <input id="terms" required="" type="checkbox"/>
+     <label for="terms">
+      I agree to the
+      <a href="#">
+       Terms of Service
+      </a>
+      and
+      <a href="#">
+       Privacy Policy
+      </a>
+     </label>
+    </div>
+      <div class="form-group">
+       <label for="description">Description</label>
+       <input type="text" id="description" name="description" placeholder="Tell us about yourself" required />
+       <span class="form-hint">
+        <i class="fas fa-info-circle"></i>
+        Share a brief description about yourself
+       </span>
+      </div>
+    <button type="submit" id="register-btn">
+  Create Account
+</button>
+
+    <div class="form-footer">
+     <p>
+      Already have an account?
+      <a href="login.html">
+       Sign In
+      </a>
+     </p>
+    </div>
+   </form>
+  </div>
+  </main>
+  <footer>
+   <div class="footer-content">
+    <div class="footer-section">
+     <h3>
+      PhilAkou
+     </h3>
+     <p>
+      Your AI companion for emotional support and mental wellness.
+     </p>
+    </div>
+    <div class="footer-section">
+     <h3>
+      Quick Links
+     </h3>
+     <ul>
+      <li>
+       <a href="dashboard.html">
+        Dashboard
+       </a>
+      </li>
+      <li>
+       <a href="chat.html">
+        Chat
+       </a>
+      </li>
+      <li>
+       <a href="mood.html">
+        Mood Tracker
+       </a>
+      </li>
+     </ul>
+    </div>
+    <div class="footer-section">
+     <h3>
+      Legal
+     </h3>
+     <ul>
+      <li>
+       <a href="#">
+        Privacy Policy
+       </a>
+      </li>
+      <li>
+       <a href="#">
+        Terms of Service
+       </a>
+      </li>
+      <li>
+       <a href="#">
+        Cookie Policy
+       </a>
+      </li>
+     </ul>
+    </div>
+    <div class="footer-section">
+     <h3>
+      Connect
+     </h3>
+     <div class="social-icons centered">
+      <a href="#">
+       <i class="fab fa-twitter">
+       </i>
+      </a>
+      <a href="#">
+       <i class="fab fa-facebook">
+       </i>
+      </a>
+      <a href="#">
+       <i class="fab fa-instagram">
+       </i>
+      </a>
+      <a href="#">
+       <i class="fab fa-linkedin">
+       </i>
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <p>
+     © 2025 PhilAkou - All Rights Reserved
+    </p>
+   </div>
+  </footer>
+  <script>
+  document.getElementById('register-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const fullName = document.getElementById('fullname').value;
+    const email = document.getElementById('email').value;
+    const gender = document.getElementById('gender').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm-password').value;
+    const description = document.getElementById('description').value;
+
+    if (password !== confirmPassword) {
+      alert('Passwords do not match!');
+      return;
+    }
+
+    if (password.length < 8) {
+      alert('Password must be at least 8 characters long.');
+      return;
+    }
+
+    try {
+      const response = await fetch('router.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          action: 'register',
+          fullName,
+          email,
+          gender,
+          password,
+          description
+        })
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        // Store user details in localStorage to simulate login
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userName', fullName); // Assuming 'userName' is used, or adjust if 'fullName' is preferred
+
+        alert('Registration successful! Redirecting to chat...');
+        window.location.href = 'chat.html';
+      } else {
+        alert('Error: ' + (result.error || result.message));
+      }
+    } catch (error) {
+      console.error('Registration failed:', error);
+      alert('Something went wrong during registration.');
+      }
+    });
+  </script>
+  <script>
+   document.addEventListener("DOMContentLoaded", function () {
+    const userEmail = localStorage.getItem("userEmail");
+    // const linksToKeep = ["index.html", "login.html", "register.html"]; // Handled by app.js
+
+    // if (!userEmail) { // This logic should be handled by app.js which is loaded later
+    //   document.querySelectorAll("nav a").forEach(link => {
+    //     const href = link.getAttribute("href");
+    //     if (!linksToKeep.includes(href)) {
+    //       link.style.display = "none";
+    //     }
+    //   });
+    // }
+
+    const toggleButton = document.getElementById("toggle-theme");
+    if (toggleButton) {
+      toggleButton.addEventListener("click", function () {
+        const body = document.body;
+        const currentTheme = body.classList.contains("purple-theme") ? "purple-theme" : "blue-theme";
+        const newTheme = currentTheme === "purple-theme" ? "blue-theme" : "purple-theme";
+        body.classList.remove(currentTheme);
+        body.classList.add(newTheme);
+        localStorage.setItem('theme', newTheme); 
+      });
+    }
+    // Apply saved theme or default
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        document.body.classList.remove('purple-theme', 'blue-theme');
+        document.body.classList.add(savedTheme);
+    } else if (!document.body.classList.contains('purple-theme') && !document.body.classList.contains('blue-theme')) {
+        document.body.classList.add('purple-theme');
+    }
+  });
+  </script>
+  <script src="app.js"></script>
+ </body>
+</html>

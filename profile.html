@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    if (!localStorage.getItem('userEmail')) {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PhilAkou | User Profile</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <style>
+    body.purple-theme {
+      background: linear-gradient(135deg, #0d1b42, #6a0dad, #9400d3);
+      color: white;
+    }
+    body.blue-theme {
+      background: linear-gradient(135deg, #00cfff, #6a5af9, #b94cff);
+      color: white;
+    }
+
+    .profile-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .profile-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .enhanced-profile-info {
+      text-align: left;
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      color: white;
+      width: 100%;
+    }
+
+    .enhanced-profile-info h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--highlight-purple, #bb86fc);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-line {
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-line strong {
+      min-width: 120px;
+      color: #f0f0f0;
+    }
+
+    .info-line span {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .info-line select {
+      background: linear-gradient(135deg, #8e2de2, #4a00e0);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-weight: 600;
+      font-size: 1rem;
+      outline: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .info-line select option {
+      background: #4a00e0;
+      color: white;
+    }
+
+    .edit-icon {
+      background: none;
+      border: none;
+      color: #ffffffaa;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .edit-icon:hover {
+      color: white;
+    }
+
+    .edit-profile-btn {
+      background: linear-gradient(135deg, #bb86fc, #6a0dad);
+      color: white;
+      border: none;
+      padding: 16px 30px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(156, 39, 176, 0.4);
+      margin-top: 30px;
+    }
+
+    .edit-profile-btn:hover {
+      background: linear-gradient(135deg, #6a0dad, #1e3c72);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(156, 39, 176, 0.6);
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 40px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.2);
+      color: white;
+    }
+
+    .footer-section {
+      margin-bottom: 20px;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 10px;
+    }
+
+    .footer-section a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .footer-section a:hover {
+      text-decoration: underline;
+    }
+
+    .social-icons a {
+      margin: 0 10px;
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    .social-icons.centered {
+      display: grid;
+      grid-template-columns: repeat(2, 40px);
+      gap: 10px;
+      justify-content: center;
+      margin-top: 10px;
+      padding: 10px;
+    }
+
+    .social-icons.centered a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .social-icons.centered a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .profile-info {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    .info-group {
+      margin-bottom: 20px;
+    }
+
+    .info-group label {
+      display: block;
+      font-size: 0.9em;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 5px;
+    }
+
+    .info-group p {
+      font-size: 1.1em;
+      color: white;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+    }
+
+    .value-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .editable-text {
+      flex-grow: 1;
+    }
+    .edit-btn {
+      background: none;
+      border: none;
+      color: #ffffffaa;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 5px;
+      margin-left: 10px;
+    }
+    .edit-btn:hover {
+      color: white;
+    }
+    .editable-text[contenteditable="true"] {
+      outline: 1px solid var(--highlight-purple, #bb86fc);
+      padding: 5px;
+      background-color: rgba(255,255,255,0.05);
+    }
+    #genderSelectContainer select {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1em;
+    }
+    #genderSelectContainer select option {
+      background: var(--dark-blue, #0d1b42);
+      color: white;
+    }
+    .profile-save-btn, .profile-cancel-btn {
+      background: linear-gradient(135deg, var(--light-purple), var(--purple));
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-right: 10px;
+    }
+    .profile-save-btn:hover, .profile-cancel-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .profile-cancel-btn {
+      background: rgba(255,255,255,0.2);
+    }
+    .profile-cancel-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* New Styles for Profile Enhancement */
+    .profile-page-container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start; /* Align to top if footer is too tall */
+        padding: 40px 20px;
+        min-height: calc(100vh - 120px); /* Adjust based on navbar and footer height */
+    }
+
+    .profile-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 30px 40px;
+        width: 100%;
+        max-width: 700px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .profile-header {
+        display: flex;
+        flex-direction: column; /* Stack avatar and name */
+        align-items: center;
+        margin-bottom: 30px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding-bottom: 20px;
+    }
+
+    .avatar-container {
+        margin-bottom: 15px;
+    }
+
+    .avatar-container .fa-user-circle {
+        color: var(--highlight-purple, #bb86fc);
+        /* Optional: add a subtle border or background */
+        background: rgba(255,255,255,0.05);
+        border-radius: 50%;
+        padding: 10px; /* If you want a bg around the icon */
+    }
+
+    #profileUserNameHeader {
+        font-size: 2.2rem;
+        font-weight: 600;
+        color: white;
+        margin: 0;
+    }
+
+    .profile-info-body .info-group {
+        margin-bottom: 25px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding-bottom: 15px;
+    }
+    .profile-info-body .info-group:last-of-type {
+        border-bottom: none;
+        margin-bottom: 0; /* No bottom margin for the last group before action buttons */
+        padding-bottom: 0;
+    }
+
+    .profile-info-body .info-group label {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 8px;
+        display: flex; /* To align icon and text */
+        align-items: center;
+    }
+
+    .profile-info-body .info-group label .icon {
+        margin-right: 10px;
+        color: var(--highlight-purple, #bb86fc);
+        font-size: 1.1em;
+    }
+
+    .profile-info-body .info-group p {
+        font-size: 1.05em;
+        color: white;
+        padding: 12px 15px;
+        background: rgba(0,0,0, 0.1);
+        border-radius: 8px;
+        min-height: 40px; /* Ensure consistent height */
+        display: flex;
+        align-items: center;
+    }
+
+    .value-container .editable-text[contenteditable="true"] {
+      border: 1px solid var(--highlight-purple, #bb86fc);
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    .edit-btn {
+      color: var(--highlight-purple, #bb86fc);
+      font-size: 1rem; /* Slightly larger */
+    }
+    .edit-btn:hover {
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .action-buttons-container {
+        display: flex;
+        justify-content: flex-end; /* Align buttons to the right */
+        padding-top: 20px; /* Space above buttons */
+        border-top: 1px solid rgba(255,255,255,0.1); /* Separator line */
+    }
+    /* General button styling (if you want to unify further) */
+    .btn {
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-left: 10px; /* Space between buttons if multiple */
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, var(--light-purple), var(--purple));
+        color: white;
+    }
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .btn-secondary {
+        background: rgba(255,255,255,0.2);
+        color: white;
+    }
+    .btn-secondary:hover {
+        background: rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body class="purple-theme">
+  <nav class="navbar">
+    <!-- <a href="index.html"><i class="fas fa-home"></i> Home</a> REMOVED -->
+    <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+    <a href="mood.html"><i class="fas fa-smile"></i> Mood</a>
+    <a href="profile.html" class="active"><i class="fas fa-user"></i> Profile</a>
+    <a href="chat.html"><i class="fas fa-comments"></i> Chat</a>
+    <a href="#" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    <button id="toggle-theme">Change Theme</button>
+  </nav>
+
+  <div class="profile-page-container">
+    <div class="profile-card">
+    <div class="profile-header">
+            <div class="avatar-container">
+                <i class="fas fa-user-circle fa-6x"></i> <!-- Placeholder Avatar -->
+      </div>
+            <h1 id="profileUserNameHeader">Your Profile</h1> <!-- Will be populated by JS -->
+        </div>
+
+        <div class="profile-info-body">
+            <div class="info-group">
+                <label><i class="fas fa-id-card icon"></i> Full Name</label>
+                <div class="value-container">
+                    <p id="fullNameDisplay" class="editable-text"></p>
+                    <button class="edit-btn" data-field="fullname" aria-label="Edit Full Name"><i class="fas fa-pen"></i></button>
+                </div>
+            </div>
+            <div class="info-group">
+                <label><i class="fas fa-envelope icon"></i> Email</label>
+                <p id="emailDisplay"></p> <!-- Email is not editable -->
+            </div>
+            <div class="info-group">
+                <label><i class="fas fa-venus-mars icon"></i> Gender</label>
+                <div class="value-container">
+                    <p id="genderDisplay"></p>
+                    <span id="genderSelectContainer" style="display:none;"></span>
+                    <!-- Edit button for gender was previously removed -->
+                </div>
+            </div>
+            <div class="info-group">
+                <label><i class="fas fa-align-left icon"></i> Description</label>
+                <div class="value-container">
+                    <p id="descriptionDisplay" class="editable-text"></p>
+                    <button class="edit-btn" data-field="description" aria-label="Edit Description"><i class="fas fa-pen"></i></button>
+        </div>
+        </div>
+            <div id="profileActionButtons" class="action-buttons-container" style="margin-top: 25px; display: none;">
+                <button id="saveProfileButton" class="btn btn-primary profile-save-btn">Save Changes</button>
+                <button id="cancelProfileButton" class="btn btn-secondary profile-cancel-btn">Cancel</button>
+        </div>
+        </div>
+      </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>PhilAkou</h3>
+        <p>Your AI companion for emotional support and mental wellness.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="mood.html">Mood Tracker</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Connect</h3>
+        <div class="social-icons centered">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2053 PhilAkou - All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    const initialData = {};
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const toggleButton = document.getElementById("toggle-theme");
+      toggleButton.addEventListener("click", function () {
+        const body = document.body;
+        body.classList.toggle("purple-theme");
+        body.classList.toggle("blue-theme");
+      });
+
+      document.querySelectorAll('.edit-btn').forEach(button => {
+        button.addEventListener('click', function() {
+          const field = this.dataset.field;
+          enableEditMode(field);
+        });
+      });
+
+      document.getElementById('saveProfileButton').addEventListener('click', saveProfileUpdates);
+      document.getElementById('cancelProfileButton').addEventListener('click', cancelProfileUpdates);
+      
+      const userEmail = localStorage.getItem('userEmail');
+      if (!userEmail) {
+        window.location.href = 'login.html';
+        return;
+      }
+      loadUserProfileData(userEmail);
+    });
+
+    function loadUserProfileData(userEmail) {
+      fetch(`get_user_data.php?email=${encodeURIComponent(userEmail)}`)
+        .then(response => {
+          if (!response.ok) {
+            return response.text().then(text => {
+              throw new Error(`Server error: ${response.status} - ${text || 'No additional error message from server.'}`);
+            });
+          }
+          return response.json();
+        })
+        .then(data => {
+          if (data.success) {
+            const user = data.user;
+            initialData.fullname = user.fullname || '';
+            const dbGender = user.gender || '';
+            initialData.gender = dbGender === '' ? '' : (dbGender.charAt(0).toUpperCase() + dbGender.slice(1).toLowerCase());
+            initialData.description = user.description || '';
+
+            document.getElementById('profileUserNameHeader').textContent = (user.fullname ? user.fullname + "\'s Profile" : 'Your Profile');
+            document.getElementById('fullNameDisplay').textContent = user.fullname || 'Not set';
+            document.getElementById('emailDisplay').textContent = user.email || 'Not set';
+            document.getElementById('genderDisplay').textContent = user.gender || 'Not set';
+            document.getElementById('descriptionDisplay').textContent = user.description || 'Not set';
+          } else {
+            console.error('API Error from get_user_data.php:', data.message, data.debug || '');
+            alert('Error loading profile data (API): ' + (data.message || 'Unknown API error.'));
+          }
+        })
+        .catch(error => {
+          console.error('Fetch/JSON Parse Error for get_user_data.php:', error);
+          alert(`Error loading profile data. Details: ${error.message ? error.message : 'Please check console for more info.'}`);
+    });
+    }
+
+    function enableEditMode(field) {
+      document.getElementById('profileActionButtons').style.display = 'block';
+      if (field === 'fullname') {
+        const el = document.getElementById('fullNameDisplay');
+        el.contentEditable = true;
+        el.focus();
+      } else if (field === 'description') {
+        const el = document.getElementById('descriptionDisplay');
+        el.contentEditable = true;
+        el.focus();
+      } else if (field === 'gender') {
+        const genderP = document.getElementById('genderDisplay');
+        const genderSelectContainer = document.getElementById('genderSelectContainer');
+        
+        genderP.style.display = 'none';
+        genderSelectContainer.style.display = 'inline';
+
+        let select = genderSelectContainer.querySelector('select');
+        if (!select) {
+          select = document.createElement('select');
+          select.id = 'genderSelectInput';
+          const genders = ['Male', 'Female'];
+          genders.forEach(g => {
+            const option = document.createElement('option');
+            option.value = g;
+            option.textContent = g;
+            select.appendChild(option);
+          });
+          genderSelectContainer.appendChild(select);
+        }
+        if (initialData.gender === 'Male' || initialData.gender === 'Female') {
+          select.value = initialData.gender;
+        } else {
+          select.value = 'Male';
+        }
+      }
+    }
+
+    function resetEditMode() {
+      ['fullNameDisplay', 'descriptionDisplay'].forEach(id => {
+        const el = document.getElementById(id);
+        el.contentEditable = false;
+      });
+
+      const genderP = document.getElementById('genderDisplay');
+      const genderSelectContainer = document.getElementById('genderSelectContainer');
+      genderP.style.display = 'inline';
+      genderSelectContainer.style.display = 'none';
+
+      document.getElementById('profileActionButtons').style.display = 'none';
+    }
+
+    function cancelProfileUpdates() {
+      document.getElementById('fullNameDisplay').textContent = initialData.fullname || 'Not set';
+      document.getElementById('genderDisplay').textContent = initialData.gender || 'Not set';
+      document.getElementById('descriptionDisplay').textContent = initialData.description || 'Not set';
+      resetEditMode();
+    }
+
+    async function saveProfileUpdates() {
+      const userEmail = localStorage.getItem('userEmail');
+      if (!userEmail) {
+        alert('User session not found. Please log in again.');
+        return;
+      }
+
+      const updatedData = {
+        email: userEmail,
+        fullname: document.getElementById('fullNameDisplay').textContent,
+        description: document.getElementById('descriptionDisplay').textContent
+      };
+
+      const genderSelectInput = document.getElementById('genderSelectContainer').querySelector('select');
+      if (document.getElementById('genderSelectContainer').style.display !== 'none' && genderSelectInput) {
+        updatedData.gender = genderSelectInput.value;
+      } else {
+        updatedData.gender = initialData.gender;
+      }
+      
+      console.log("Attempting to save profile. Data being sent:", updatedData);
+
+      try {
+        const response = await fetch('update_profile.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updatedData)
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          alert('Profile updated successfully!');
+          initialData.fullname = updatedData.fullname;
+          initialData.gender = updatedData.gender;
+          initialData.description = updatedData.description;
+          document.getElementById('fullNameDisplay').textContent = updatedData.fullname || 'Not set';
+          document.getElementById('genderDisplay').textContent = updatedData.gender || 'Not set';
+          document.getElementById('descriptionDisplay').textContent = updatedData.description || 'Not set';
+
+          if (updatedData.fullname) {
+            document.getElementById('profileUserNameHeader').textContent = updatedData.fullname + "'s Profile";
+          } else {
+            document.getElementById('profileUserNameHeader').textContent = 'Your Profile';
+          }
+
+        } else {
+          alert('Error updating profile: ' + result.message);
+        }
+      } catch (error) {
+        console.error('Save profile error:', error);
+        alert('An error occurred while saving your profile. Check console for details.');
+      } finally {
+        resetEditMode();
+      }
+    }
+
+    function logoutUser() {
+      localStorage.clear();
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

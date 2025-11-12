@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <script>
+   if (!localStorage.getItem('userEmail')) {
+    window.location.href = 'login.html';
+  }
+  </script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>PhilAkou | Chat</title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+  <style>
+   :root {
+    --accent-blue: #1e3c72;
+    --light-purple: #b388eb;
+    --purple: #8e2de2;
+    --dark-blue: #4a00e0;
+    --text-light: #f0f0f0;
+   }
+
+   .purple-theme {
+    background: linear-gradient(135deg, #0d1b42, #6a0dad, #9400d3);
+    color: white;
+   }
+
+   .blue-theme {
+    background: linear-gradient(135deg, #00cfff, #6a5af9, #b94cff);
+    color: white;
+   }
+
+   body.login-page {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+   }
+
+  
+
+   .chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: 60px;
+    padding: 20px;
+    overflow: hidden;
+    height: calc(100vh - 60px);
+   }
+
+   .chat-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+   }
+
+   .chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+   .message {
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    border-radius: 18px;
+    max-width: 85%;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease-in-out;
+    position: relative;
+    padding-bottom: 20px;
+   }
+
+   .message.user {
+    background-color: var(--accent-blue);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    color: white;
+   }
+
+   .message.bot {
+    background-color: rgba(0, 0, 0, 0.3);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    color: white;
+   }
+
+   .message .timestamp {
+    font-size: 0.7rem;
+    opacity: 0.6;
+    position: absolute;
+    bottom: 5px;
+    right: 10px;
+   }
+
+   .chat-input {
+    display: flex;
+    gap: 10px;
+   }
+
+   .chat-input input {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 16px;
+   }
+
+   .chat-input input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+   }
+
+   .chat-input button {
+    background: linear-gradient(135deg, var(--light-purple), var(--purple));
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+   }
+
+   .chat-input button:hover {
+    background: linear-gradient(135deg, var(--purple), var(--dark-blue));
+    transform: translateY(-2px);
+   }
+
+   .typing-indicator {
+    display: none;
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 18px;
+    animation: pulse 1.5s infinite;
+   }
+
+   .typing-indicator.active {
+    display: flex;
+   }
+
+   .typing-indicator span {
+    height: 8px;
+    width: 8px;
+    background: white;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 2px;
+   }
+
+   @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+   }
+
+   @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+   }
+
+   @media (max-width: 768px) {
+    .navbar {
+     flex-wrap: wrap;
+     justify-content: center;
+    }
+
+    .chat-container {
+     padding: 10px;
+     margin-top: 50px;
+    }
+
+    .chat-input button {
+     padding: 12px;
+    }
+   }
+
+   .social-icons.centered {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 10px;
+   }
+
+   .social-icons.centered a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: background 0.3s;
+   }
+
+   .social-icons.centered a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+   }
+  </style>
+ </head>
+ <body class="login-page purple-theme">
+  <nav class="navbar">
+   <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+   <a href="mood.html"><i class="fas fa-smile"></i> Mood</a>
+   <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+   <a class="active" href="chat.html"><i class="fas fa-comments"></i> Chat</a>
+   <a href="#" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+   <button id="toggle-theme">Change Theme</button>
+  </nav>
+
+  <div class="chat-container">
+   <div class="chat-controls">
+    <button id="clear-chat" style=
+  " background-color: rgba(13, 27, 66, 0.8);
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  transition: var(--transition);">  
+  <i class="fas fa-trash"></i> Clear Chat</button>
+   </div>
+
+   <div class="chat-box" id="chat-box">
+    <div class="message bot">
+     Hello! I'm PhilAkou, your emotional intelligent AI assistant. How can I help you today?
+     <span class="timestamp" id="initial-bot-timestamp"></span>
+    </div>
+    <div class="typing-indicator" id="typing-indicator">
+     <span></span><span></span><span></span>
+    </div>
+   </div>
+
+   <form class="chat-input" id="chat-form">
+    <input id="user-input" type="text" placeholder="Type your message..." autocomplete="off" required />
+    <button type="submit"><i class="fas fa-paper-plane"></i> Send</button>
+   </form>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="chat.js"></script>
+  <script src="script.js"></script>
+  <script>
+   document.addEventListener("DOMContentLoaded", function () {
+    const toggleButton = document.getElementById("toggle-theme");
+    if (toggleButton) {
+      toggleButton.addEventListener("click", function () {
+        const body = document.body;
+        const currentTheme = body.classList.contains("purple-theme") ? "purple-theme" : "blue-theme";
+        const newTheme = currentTheme === "purple-theme" ? "blue-theme" : "purple-theme";
+        body.classList.remove(currentTheme);
+        body.classList.add(newTheme);
+        localStorage.setItem('theme', newTheme);
+      });
+    }
+    // Apply saved theme or default
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        document.body.classList.remove('purple-theme', 'blue-theme');
+        document.body.classList.add(savedTheme);
+    } else if (!document.body.classList.contains('purple-theme') && !document.body.classList.contains('blue-theme')) {
+        document.body.classList.add('purple-theme');
+    }
+    // Set timestamp for initial bot message
+    const initialBotTimestamp = document.getElementById('initial-bot-timestamp');
+    if (initialBotTimestamp) {
+        initialBotTimestamp.textContent = new Date().toLocaleTimeString();
+    }
+   });
+
+   function logoutUser() {
+       localStorage.clear();
+       window.location.href = 'index.html';
+   }
+  </script>
+  <script src="app.js"></script>
+ </body>
+</html>

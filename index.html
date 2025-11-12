@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <script>
+   if (localStorage.getItem('userEmail')) {
+    window.location.href = 'dashboard.html';
+  }
+  </script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   PhilAkou - Emotional Intelligence AI
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+  <style>
+   .purple-theme {
+    background: linear-gradient(135deg, #0d1b42, #6a0dad, #9400d3);
+    color: white;
+  }
+  .blue-theme {
+    background: linear-gradient(135deg, #00cfff, #6a5af9, #b94cff);
+    color: white;
+  }
+  </style>
+ </head>
+ <body class="login-page">
+  <style>
+   /* Apply the same styling as login page */
+    .hero-section, .features-section, .how-it-works, .testimonials-section, .cta-section {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin: 40px 5%;
+      padding: 40px;
+    }
+
+    .feature-card, .step, .testimonial {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover, .testimonial:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .button.primary-button {
+      background: linear-gradient(135deg, var(--light-purple), var(--purple));
+      color: white;
+      border: none;
+      padding: 16px 30px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(156, 39, 176, 0.4);
+    }
+
+    .button.primary-button:hover {
+      background: linear-gradient(135deg, var(--purple), var(--dark-blue));
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(156, 39, 176, 0.6);
+    }
+
+    .button.secondary-button {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 16px 30px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .button.secondary-button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .hero-section, .features-section, .how-it-works, .testimonials-section, .cta-section {
+        padding: 30px 20px;
+        margin: 20px 5%;
+      }
+    }
+  </style>
+  <nav class="navbar">
+   <a class="active" href="index.html">
+    <i class="fas fa-home">
+    </i>
+    Home
+   </a>
+   <a href="dashboard.html">
+    <i class="fas fa-chart-line">
+    </i>
+    Dashboard
+   </a>
+   <a href="mood.html">
+    <i class="fas fa-smile">
+    </i>
+    Mood
+   </a>
+   <a href="profile.html">
+    <i class="fas fa-user">
+    </i>
+    Profile
+   </a>
+   <a href="chat.html">
+    <i class="fas fa-comments">
+    </i>
+    Chat
+   </a>
+   <a href="admin.html">
+    <i class="fas fa-user-shield">
+    </i>
+    Admin
+   </a>
+   <a href="login.html">
+    <i class="fas fa-sign-in-alt">
+    </i>
+    Login
+   </a>
+   <button id="toggle-theme">
+    Change Theme
+   </button>
+  </nav>
+  <div class="hero-section">
+   <div class="hero-content">
+    <h1>
+     Welcome to
+     <span>
+      PhilAkou
+     </span>
+    </h1>
+    <h2>
+     Your Emotional Intelligence AI Companion
+    </h2>
+    <p class="hero-description">
+     Experience personalized emotional support, mood tracking, and mental wellness insights powered by advanced AI technology.
+    </p>
+    <div class="hero-buttons">
+     <a class="button primary-button" href="register.html">
+      <i class="fas fa-user-plus">
+      </i>
+      Get Started
+     </a>
+     <a class="button secondary-button" href="login.html">
+      <i class="fas fa-sign-in-alt">
+      </i>
+      Sign In
+     </a>
+    </div>
+   </div>
+  </div>
+  <div class="features-section">
+   <h2 class="section-title">
+    How PhilAkou Helps You
+   </h2>
+   <div class="features-container">
+    <div class="feature-card">
+     <div class="feature-icon">
+      <i class="fas fa-brain">
+      </i>
+     </div>
+     <h3>
+      Emotional Intelligence
+     </h3>
+     <p>
+      Our AI understands your emotions and provides personalized support based on your unique emotional patterns.
+     </p>
+    </div>
+    <div class="feature-card">
+     <div class="feature-icon">
+      <i class="fas fa-chart-line">
+      </i>
+     </div>
+     <h3>
+      Mood Tracking
+     </h3>
+     <p>
+      Track your emotional well-being over time and gain insights into patterns that affect your mental health.
+     </p>
+    </div>
+    <div class="feature-card">
+     <div class="feature-icon">
+      <i class="fas fa-comments">
+      </i>
+     </div>
+     <h3>
+      Supportive Conversations
+     </h3>
+     <p>
+      Have meaningful conversations with an AI that listens, understands, and responds with empathy.
+     </p>
+    </div>
+    <div class="feature-card">
+     <div class="feature-icon">
+      <i class="fas fa-lightbulb">
+      </i>
+     </div>
+     <h3>
+      Personalized Insights
+     </h3>
+     <p>
+      Receive tailored recommendations and insights to improve your emotional well-being.
+     </p>
+    </div>
+   </div>
+  </div>
+  <div class="how-it-works">
+   <h2 class="section-title">
+    How It Works
+   </h2>
+   <div class="steps-container">
+    <div class="step">
+     <div class="step-number">
+      1
+     </div>
+     <h3>
+      Create Your Account
+     </h3>
+     <p>
+      Sign up in less than a minute and set up your personal profile.
+     </p>
+    </div>
+    <div class="step">
+     <div class="step-number">
+      2
+     </div>
+     <h3>
+      Track Your Mood
+     </h3>
+     <p>
+      Log your emotions daily to build a comprehensive emotional profile.
+     </p>
+    </div>
+    <div class="step">
+     <div class="step-number">
+      3
+     </div>
+     <h3>
+      Chat with PhilAkou
+     </h3>
+     <p>
+      Engage in supportive conversations whenever you need emotional support.
+     </p>
+    </div>
+    <div class="step">
+     <div class="step-number">
+      4
+     </div>
+     <h3>
+      Gain Insights
+     </h3>
+     <p>
+      Review your personalized dashboard for patterns and recommendations.
+     </p>
+    </div>
+   </div>
+  </div>
+  <div class="testimonials-section">
+   <h2 class="section-title">
+    What Our Users Say
+   </h2>
+   <div class="testimonials-container">
+    <div class="testimonial">
+     <div class="testimonial-content">
+      <p>
+       "PhilAkou has been a game-changer for my mental health. The insights I've gained have helped me understand my emotional patterns."
+      </p>
+     </div>
+     <div class="testimonial-author">
+      <div class="author-info">
+       <h4>
+        Sarah J.
+       </h4>
+       <p>
+        Using PhilAkou for 6 months
+       </p>
+      </div>
+     </div>
+    </div>
+    <div class="testimonial">
+     <div class="testimonial-content">
+      <p>
+       "I love how the AI remembers our previous conversations and builds on them. It feels like talking to a friend who really understands me."
+      </p>
+     </div>
+     <div class="testimonial-author">
+      <div class="author-info">
+       <h4>
+        Michael T.
+       </h4>
+       <p>
+        Using PhilAkou for 3 months
+       </p>
+      </div>
+     </div>
+    </div>
+    <div class="testimonial">
+     <div class="testimonial-content">
+      <p>
+       "The mood tracking feature has helped me identify triggers for my anxiety. The visualizations make it easy to see patterns over time."
+      </p>
+     </div>
+     <div class="testimonial-author">
+      <div class="author-info">
+       <h4>
+        Aisha K.
+       </h4>
+       <p>
+        Using PhilAkou for 1 year
+       </p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="cta-section">
+   <h2>
+    Ready to Start Your Emotional Wellness Journey?
+   </h2>
+   <p>
+    Join thousands of users who have improved their emotional well-being with PhilAkou.
+   </p>
+   <a class="button primary-button large" href="register.html">
+    Create Your Free Account
+   </a>
+  </div>
+  <footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>PhilAkou</h3>
+      <p>Your AI companion for emotional support and mental wellness.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="chat.html">Chat</a></li>
+        <li><a href="mood.html">Mood Tracker</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Connect</h3>
+      <div class="social-icons centered">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PhilAkou - All Rights Reserved</p>
+  </div>
+</footer>
+
+<style>
+  .social-icons.centered {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 10px;
+  }
+  .social-icons.centered a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: background 0.3s;
+  }
+  .social-icons.centered a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  </style>
+  <!-- JavaScript Files -->
+  <script src="auth.js">
+  </script>
+  <script src="ai.js">
+  </script>
+  <script src="chat.js">
+  </script>
+  <script src="script.js">
+  </script>
+  <script>
+   document.addEventListener("DOMContentLoaded", function () {
+    const userEmail = localStorage.getItem("userEmail");
+    const linksToKeep = ["index.html", "login.html", "register.html"];
+
+    if (!userEmail) {
+      document.querySelectorAll("nav a").forEach(link => {
+        const href = link.getAttribute("href");
+        if (!linksToKeep.includes(href)) {
+          link.style.display = "none";
+        }
+      });
+    }
+  });
+  </script>
+  <script>
+   document.addEventListener("DOMContentLoaded", function () {
+    const toggleButton = document.getElementById("toggle-theme");
+    if (toggleButton) {
+      toggleButton.addEventListener("click", function () {
+        const body = document.body;
+        if (body.classList.contains("purple-theme")) {
+          body.classList.remove("purple-theme");
+          body.classList.add("blue-theme");
+        } else {
+          body.classList.remove("blue-theme");
+          body.classList.add("purple-theme");
+        }
+      });
+    }
+  });
+  </script>
+ </body>
+</html>

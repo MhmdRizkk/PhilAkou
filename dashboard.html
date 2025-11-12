@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    if (!localStorage.getItem('userEmail')) {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>PhilAkou | Dashboard</title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+  <style>
+    body.purple-theme {
+      background: linear-gradient(135deg, #0d1b42, #6a0dad, #9400d3);
+      color: white;
+    }
+    body.blue-theme {
+      background: linear-gradient(135deg, #00cfff, #6a5af9, #b94cff);
+      color: white;
+    }
+    .dashboard-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 0 20px;
+    }
+    .dashboard-container {
+      max-width: 1200px;
+      width: 100%;
+    }
+    .dashboard-header, .dashboard-section, .stat-card, .insight {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 30px;
+      padding: 40px;
+    }
+    .dashboard-header {
+      text-align: center;
+    }
+    .stat-card {
+      flex: 1;
+      margin: 10px;
+    }
+    .dashboard-section.stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+    .dashboard-section.mood-insight,
+    .dashboard-section.activities {
+      width: 100%;
+      padding: 30px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .section-header h2 {
+      color: white;
+      font-size: 1.8em;
+    }
+    .view-all-button {
+      background: linear-gradient(135deg, var(--highlight-purple, #bb86fc), var(--main-purple, #6a0dad));
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .view-all-button:hover {
+      background: linear-gradient(135deg, var(--main-purple, #6a0dad), var(--dark-purple, #300550));
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      margin: 15px 0;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+    .activity-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .activity-icon-container {
+      margin-right: 20px;
+      font-size: 1.8em;
+      color: var(--highlight-purple, #bb86fc);
+      flex-shrink: 0;
+      padding-top: 3px;
+    }
+    .activity-details {
+      flex-grow: 1;
+    }
+    .activity-details p {
+      margin: 0 0 8px 0;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .activity-details p:last-child {
+      margin-bottom: 0;
+    }
+    .mood-line {
+      font-size: 1.1em;
+      color: white;
+    }
+    .mood-value {
+      font-weight: 600;
+      color: white;
+      background-color: rgba(0,0,0, 0.2);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+      display: inline-block;
+    }
+    .note-line {
+      font-size: 1em;
+      margin-top: 6px;
+    }
+    .mood-insight-label {
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      margin-right: 5px;
+    }
+    .mood-note {
+      color: rgba(255, 255, 255, 0.9);
+      display: block;
+      margin-top: 4px;
+      padding-left: 15px;
+      border-left: 3px solid var(--highlight-purple, #bb86fc);
+      font-style: italic;
+    }
+    .activity-date {
+      font-size: 0.8em;
+      color: rgba(255, 255, 255, 0.65);
+      text-align: right;
+      margin-top: 12px;
+    }
+    .no-entries {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 20px;
+      font-style: italic;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .footer-section {
+      flex: 1 1 200px;
+      margin: 10px;
+    }
+    .footer-section h3 {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 100%;
+      background: var(--main-purple, #6a0dad);
+      border-radius: 2px;
+    }
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-section ul li a {
+      color: white;
+      text-decoration: none;
+    }
+    .footer-section ul li a:hover {
+      text-decoration: underline;
+    }
+    .social-icons.centered {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 10px;
+      padding: 10px;
+    }
+    .social-icons.centered a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    .social-icons.centered a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    .footer-bottom {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+    @media (max-width: 768px) {
+      .dashboard-wrapper {
+        padding: 0 10px;
+      }
+      .dashboard-container {
+        margin: 20px auto;
+      }
+      .dashboard-section.stats {
+        flex-direction: column;
+      }
+      .activity-item {
+        padding: 15px;
+      }
+      .activity-icon-container {
+        font-size: 1.5em;
+        margin-right: 15px;
+      }
+      .section-header h2 {
+        font-size: 1.5em;
+      }
+    }
+
+    /* Mood Card Styles */
+    .mood-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .mood-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+    .mood-card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .mood-card-icon {
+      font-size: 1.8em;
+      margin-right: 15px;
+      color: var(--highlight-purple, #bb86fc);
+      flex-shrink: 0;
+    }
+    .mood-card-title {
+      font-size: 1.3em;
+      font-weight: 600;
+      color: white;
+    }
+    .mood-card-body {
+      margin-bottom: 15px;
+    }
+    .mood-card-note-section {
+        display: flex;
+        align-items: flex-start;
+    }
+    .mood-card-note-icon {
+      font-size: 1.2em;
+      margin-right: 10px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 4px;
+    }
+    .mood-card-note {
+      font-size: 1em;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.6;
+      font-style: italic;
+      background: rgba(0,0,0,0.1);
+      padding: 10px;
+      border-radius: 8px;
+      flex-grow: 1;
+    }
+    .mood-card-note-placeholder {
+        font-size: 0.9em;
+        color: rgba(255, 255, 255, 0.6);
+        font-style: italic;
+        display: flex;
+        align-items: center;
+        flex-grow: 1;
+    }
+    .mood-card-note-placeholder i {
+        margin-right: 8px;
+    }
+    .mood-card-footer {
+      text-align: right;
+      font-size: 0.85em;
+      color: rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body class="purple-theme">
+  <nav class="navbar">
+    <a class="active" href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+    <a href="mood.html"><i class="fas fa-smile"></i> Mood</a>
+    <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+    <a href="chat.html"><i class="fas fa-comments"></i> Chat</a>
+    <a href="#" onclick="logoutUser()">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+    <button id="toggle-theme">Change Theme</button>
+  </nav>
+
+  <div class="dashboard-header">
+    <h1>Welcome to Your Dashboard</h1>
+    <p>Track your emotional well-being and get personalized insights</p>
+  </div>
+
+  <div class="dashboard-wrapper">
+    <div class="dashboard-container">
+      <div class="dashboard-section stats">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-smile"></i></div>
+          <div class="stat-info">
+            <h3>Mood Score</h3>
+            <p class="stat-value">8.2/10</p>
+            <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 5% from last week</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-comment-dots"></i></div>
+          <div class="stat-info">
+            <h3>Chat Sessions</h3>
+            <p class="stat-value">15</p>
+            <p class="stat-change positive"><i class="fas fa-arrow-up"></i> 2 more than last month</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="stat-info">
+            <h3>Streak</h3>
+            <p class="stat-value">10 days</p>
+            <p class="stat-change neutral"><i class="fas fa-check"></i> Consistent tracking!</p>
+          </div>
+        </div>
+      </div>
+
+      
+
+      <div class="dashboard-section activities" id="mood-activities-section">
+        <div class="section-header">
+          <h2>Recent Activities</h2>
+          <button id="viewAllMoodsBtn" class="view-all-button" style="display: none;">View All</button>
+        </div>
+        <div id="mood-activities">
+          <!-- Mood entries will be loaded here by dashboard_moods.js -->
+        </div>
+        <p class="no-entries" style="text-align: center; padding: 20px; display: none;">No mood entries yet. Go to the Mood page to add one!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <button class="action-button" onclick="window.location.href='mood.html'">
+      <i class="fas fa-plus"></i> New Mood Entry
+    </button>
+    <button class="action-button" onclick="window.location.href='chat.html'">
+      <i class="fas fa-comment"></i> Start Chat
+    </button>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>PhilAkou</h3>
+        <p>Your AI companion for emotional support and mental wellness.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="mood.html">Mood Tracker</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Connect</h3>
+        <div class="social-icons centered">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 PhilAkou - All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle and other general scripts might be here from app.js or script.js
+    // Ensure that any existing loadMoodEntries, sanitizeOutput, initialLimit, currentLimit, allMoodsLoaded
+    // and the DOMContentLoaded listener that calls loadMoodEntries are removed if they were from previous attempts.
+    // For example, the previous attempt to inject the full JS might have left remnants.
+    // We are now centralizing this logic in dashboard_moods.js
+
+    // Existing theme and auth logic should remain if it's not mood-specific.
+    // Example of what might be here and should be preserved (unless it's the mood logic itself):
+    /*
+    document.addEventListener('DOMContentLoaded', function () {
+      const toggleButton = document.getElementById('toggle-theme');
+      // ... theme toggle code ...
+    });
+    function logoutUser() {
+      // ... logout code ...
+    }
+    */
+  </script>
+  <script src="app.js"></script>
+  <!-- <script src="script.js"></script> NO LONGER NEEDED IF app.js has all global logic -->
+  <!-- Any other page-specific scripts that ARE NOT the mood loading logic -->
+
+  <script src="dashboard_moods.js" defer></script>
+</body>
+</html>

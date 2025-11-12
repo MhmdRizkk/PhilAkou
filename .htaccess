@@ -1,0 +1,7 @@
+RewriteEngine On
+
+# If the requested resource is not a file and not a directory, then
+# rewrite the request to router.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ router.php [L,QSA] 

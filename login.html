@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <script>
+   if (localStorage.getItem('userEmail')) {
+    window.location.href = 'dashboard.html';
+  }
+  </script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Login - PhilAkou
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+  <style>
+   /* Apply the same styling as index page */
+    .login-wrapper, .login-container, .login-form-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin: 40px 5%;
+      padding: 40px;
+    }
+
+    .login-wrapper {
+      display: flex;
+      flex: 1;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .login-container {
+      display: flex;
+      width: 900px;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .login-image {
+      flex: 1;
+      background: url('https://source.unsplash.com/random/600x800?wellness,calm') center/cover;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      display: none;
+    }
+
+    .login-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(106, 13, 173, 0.8), rgba(13, 27, 66, 0.8));
+      z-index: 1;
+    }
+
+    .image-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: var(--text-light);
+    }
+
+    .login-button {
+      background: linear-gradient(135deg, var(--light-purple), var(--purple));
+      color: white;
+      border: none;
+      padding: 16px 30px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(156, 39, 176, 0.4);
+    }
+
+    .login-button:hover {
+      background: linear-gradient(135deg, var(--purple), var(--dark-blue));
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(156, 39, 176, 0.6);
+    }
+
+    /* Responsive adjustments */
+    @media (min-width: 768px) {
+      .login-image {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .login-wrapper, .login-container, .login-form-container {
+        padding: 30px 20px;
+        margin: 20px 5%;
+      }
+    }
+  </style>
+  <style>
+   .purple-theme {
+    background: linear-gradient(135deg, #0d1b42, #6a0dad, #9400d3);
+    color: white;
+  }
+  .blue-theme {
+    background: linear-gradient(135deg, #00cfff, #6a5af9, #b94cff);
+    color: white;
+  }
+  </style>
+  <style>
+   .form-group {
+    position: relative;
+   }
+
+   .password-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+   }
+
+   #password {
+    padding-right: 40px;
+    width: 100%;
+   }
+
+   .password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--highlight-purple, #bb86fc);
+    transition: color 0.3s ease;
+    z-index: 2;
+   }
+
+   .password-toggle:hover {
+    color: white;
+   }
+  </style>
+ </head>
+ <body class="login-page">
+  <nav class="navbar">
+   <a href="index.html">
+    <i class="fas fa-home">
+    </i>
+    Home
+   </a>
+   <a href="dashboard.html">
+    <i class="fas fa-chart-line">
+    </i>
+    Dashboard
+   </a>
+   <a href="mood.html">
+    <i class="fas fa-smile">
+    </i>
+    Mood
+   </a>
+   <a href="profile.html">
+    <i class="fas fa-user">
+    </i>
+    Profile
+   </a>
+   <a href="chat.html">
+    <i class="fas fa-comments">
+    </i>
+    Chat
+   </a>
+   <a href="admin.html">
+    <i class="fas fa-user-shield">
+    </i>
+    Admin
+   </a>
+   <a class="active" href="login.html">
+    <i class="fas fa-sign-in-alt">
+    </i>
+    Login
+   </a>
+   <button id="toggle-theme">
+    Change Theme
+   </button>
+  </nav>
+  <div class="login-wrapper">
+   <div class="login-container">
+    <div class="login-image">
+     <div class="image-content">
+      <h2>
+       Welcome Back!
+      </h2>
+      <p>
+       Your emotional wellness journey continues. Sign in to access your personalized AI companion and continue your path to better mental health.
+      </p>
+     </div>
+    </div>
+    <div class="login-form-container">
+     <div class="login-header">
+      <h1>
+       Welcome to
+       <span>
+        PhilAkou
+       </span>
+      </h1>
+      <p>
+       Your Emotional Intelligence AI Companion
+      </p>
+     </div>
+     <form class="login-form">
+      <div class="form-group">
+       <label for="email">
+        <i class="fas fa-envelope">
+        </i>
+        Email Address
+       </label>
+       <input id="email" placeholder="Enter your email" required="" type="email"/>
+      </div>
+      <div class="form-group">
+       <label for="password">
+        <i class="fas fa-lock">
+        </i>
+        Password
+       </label>
+       <div class="password-input-container">
+       <input id="password" placeholder="Enter your password" required="" type="password"/>
+       <i class="fas fa-eye password-toggle" id="togglePassword">
+       </i>
+       </div>
+       <span class="form-hint">
+        Must be at least 8 characters
+       </span>
+      </div>
+      <div class="form-options">
+       <div class="form-checkbox">
+        <input id="remember" type="checkbox"/>
+        <label for="remember">
+         Remember me
+        </label>
+       </div>
+       <a class="forgot-password" href="#">
+        Forgot password?
+       </a>
+      </div>
+      <button class="login-button" type="submit">
+       Sign In
+       <i class="fas fa-arrow-right">
+       </i>
+      </button>
+      <div class="register-link">
+       <p>
+        Don't have an account?
+        <a href="register.html">
+         Create one now
+        </a>
+       </p>
+      </div>
+    
+     </form>
+    </div>
+   </div>
+  </div>
+  <footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>PhilAkou</h3>
+      <p>Your AI companion for emotional support and mental wellness.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="chat.html">Chat</a></li>
+        <li><a href="mood.html">Mood Tracker</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Connect</h3>
+      <div class="social-icons centered">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PhilAkou - All Rights Reserved</p>
+  </div>
+</footer>
+
+<style>
+  .social-icons.centered {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 10px;
+  }
+  .social-icons.centered a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: background 0.3s;
+  }
+  .social-icons.centered a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  </style>
+  <!-- JavaScript Files -->
+  <script src="auth.js">
+  </script>
+  <script src="ai.js">
+  </script>
+  <script src="chat.js">
+  </script>
+  <script src="script.js">
+  </script>
+  <script>
+   // Password visibility toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const togglePassword = document.getElementById('togglePassword');
+            const password = document.getElementById('password');
+
+            togglePassword.addEventListener('click', function() {
+                // Toggle the type attribute
+                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                password.setAttribute('type', type);
+
+                // Toggle the eye icon
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
+  </script>
+  <script>
+   document.addEventListener("DOMContentLoaded", function () {
+    const userEmail = localStorage.getItem("userEmail");
+    const linksToKeep = ["index.html", "login.html", "register.html"];
+
+    if (!userEmail) {
+      document.querySelectorAll("nav a").forEach(link => {
+        const href = link.getAttribute("href");
+        if (!linksToKeep.includes(href)) {
+          link.style.display = "none";
+        }
+      });
+    }
+  });
+  </script>
+  <script src="app.js">
+  </script>
+  <script>
+   document.addEventListener("DOMContentLoaded", function () {
+    const toggleButton = document.getElementById("toggle-theme");
+    if (toggleButton) {
+      toggleButton.addEventListener("click", function () {
+        const body = document.body;
+        if (body.classList.contains("purple-theme")) {
+          body.classList.remove("purple-theme");
+          body.classList.add("blue-theme");
+        } else {
+          body.classList.remove("blue-theme");
+          body.classList.add("purple-theme");
+        }
+      });
+    }
+  });
+  </script>
+ </body>
+</html>
